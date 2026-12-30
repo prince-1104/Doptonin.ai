@@ -1,6 +1,5 @@
 export const brand = {
-  name: "doptonin.ai",
-  shortName: "doptonin",
+  name: "Doptonin.ai",
   tagline: "Perceptive wearable safety",
   email: "doptonin@gmail.com",
   whatsappDisplay: "+91 98754 07603",
@@ -26,12 +25,16 @@ export const hero = {
 
 export const problem = {
   label: "The problem",
-  body: "Safety tech today is reactive. It waits for a button press, a shout, or a fall — actions that require the wearer to perform in the exact moment they may not be able to. Discretion is an afterthought, and the device still needs you to save yourself.",
+  headline: "Safety tech today is reactive.",
+  body: "It waits for a button press, a shout, or a fall — actions that require the wearer to perform in the exact moment they may not be able to. Discretion is an afterthought, and the device still needs you to save yourself.",
 } as const;
 
 export const insight = {
   label: "The insight",
+  headline: "Your body reacts before you do.",
   body: "Heart rate, skin response, and movement, read against where you are and how your body usually looks, can flag a danger-like pattern — distinct from a hard run or a surge of excitement.",
+  figureNote: "Illustrative drawings, not recorded data.",
+  honestyHeadline: "What we can’t do yet",
   honesty:
     "Hormone-level detection at wearable scale is a research frontier, not a product capability we have today. Naming that gap is how this idea stays scientifically honest — and how the right cofounder can help decide what is actually feasible.",
   steps: [
@@ -54,7 +57,7 @@ export const product = {
   label: "The product",
   headline: "Jewelry first. Sensing second.",
   body: "The locket has to be something someone wants to wear on an ordinary day. Capability sits inside the object; it should never announce itself as a device.",
-  placeholderCaption: "Product photography coming later — placeholder mockup",
+  placeholderCaption: "Concept render built from our logo, not the final design. Product photography comes later.",
   capabilities: [
     "Heart-rate variability (HRV)",
     "Electrodermal activity (EDA)",
@@ -107,13 +110,18 @@ export const roadmap = {
 export const team = {
   label: "Build the founding team",
   headline: "This idea needs a scientist, not just engineers.",
-  body: "doptonin.ai is pre-idea-stage and actively looking for a medical cofounder — someone with a deep grasp of human physiology, endocrinology, and the stress response. This is an equity cofounder seat, not a job posting. The idea is early, unproven, and ambitious. The right person would help define what is scientifically feasible, not inherit a finished claim.",
+  body: "Doptonin.ai is pre-idea-stage and actively looking for a medical cofounder — someone with a deep grasp of human physiology, endocrinology, and the stress response. This is an equity cofounder seat, not a job posting. The idea is early, unproven, and ambitious. The right person would help define what is scientifically feasible, not inherit a finished claim.",
   lookingFor: [
     "Background in physiology, endocrinology, or biosensing research",
     "Interest in translating research into a real wearable product",
     "Comfort with early-stage ambiguity and equity-based compensation",
   ],
   contactNote: "Reach out directly — no formal application process yet",
+} as const;
+
+export const founder = {
+  headline: "Good ideas start with a conversation.",
+  body: "Meet our founder, Prince. Follow the journey or connect to help shape what comes next.",
 } as const;
 
 export const investors = {
@@ -136,7 +144,7 @@ export const waitlist = {
 } as const;
 
 export const footer = {
-  copyrightName: "doptonin.ai",
+  copyrightName: "Doptonin.ai",
   socials: [
     { label: "Email", href: `mailto:doptonin@gmail.com` },
     { label: "WhatsApp", href: "https://wa.me/919875407603" },

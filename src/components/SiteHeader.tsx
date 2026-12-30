@@ -9,16 +9,16 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-obsidian/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
-        <Logo className="min-w-0" />
+    <header className="site-header sticky top-0 z-40 pt-[env(safe-area-inset-top)]">
+      <div className="shell flex h-[4.5rem] items-center justify-between gap-3">
+        <Logo />
 
-        <nav className="hidden items-center gap-5 lg:gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-9" aria-label="Primary">
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted transition-colors duration-300 hover:text-foreground"
+              className="font-medium text-soft transition-colors duration-200 hover:text-ink"
             >
               {item.label}
             </a>
@@ -29,16 +29,16 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-btn border border-white/10 text-foreground md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           <span className="flex flex-col gap-1.5">
-            <span className={`block h-px w-4 bg-current transition ${open ? "translate-y-1 rotate-45" : ""}`} />
-            <span className={`block h-px w-4 bg-current transition ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-px w-4 bg-current transition ${open ? "-translate-y-1 -rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-4 rounded-full bg-current transition ${open ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-4 rounded-full bg-current transition ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-4 rounded-full bg-current transition ${open ? "-translate-y-1 -rotate-45" : ""}`} />
           </span>
         </button>
       </div>
@@ -46,7 +46,7 @@ export function SiteHeader() {
       {open ? (
         <nav
           id="mobile-nav"
-          className="border-t border-white/10 px-4 py-2 sm:px-6 md:hidden"
+          className="shell pb-4 md:hidden"
           aria-label="Mobile"
         >
           <div className="flex flex-col">
@@ -54,7 +54,7 @@ export function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
-                className="min-h-11 py-3 text-base text-muted hover:text-foreground"
+                className="display py-2.5 text-2xl hover:text-teal"
                 onClick={() => setOpen(false)}
               >
                 {item.label}

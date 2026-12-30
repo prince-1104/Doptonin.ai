@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { FadeIn } from "@/components/FadeIn";
+import { Stage } from "@/components/Stage";
 import { waitlist } from "@/lib/content";
 
 export function WaitlistForm() {
@@ -29,6 +29,7 @@ export function WaitlistForm() {
       }
 
       setStatus("success");
+      window.dispatchEvent(new Event("device:confirm"));
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Could not join the waitlist.");
@@ -36,20 +37,20 @@ export function WaitlistForm() {
   }
 
   return (
-    <section id="waitlist" className="section-shell">
-      <FadeIn className="mx-auto max-w-xl">
-        <p className="section-label">{waitlist.label}</p>
-        <h2 className="text-2xl font-medium tracking-tight sm:text-3xl md:text-4xl">
+    <section id="waitlist" aria-label={waitlist.label} data-pose="assembled" className="shell pb-28 pt-16 md:pb-40 md:pt-24">
+      <Stage className="mx-auto h-[300px] max-w-[560px] md:h-[400px]" />
+      <div className="mx-auto mt-6 flex max-w-[60rem] flex-col items-center text-center">
+        <h2 className="display-xl">
           {waitlist.headline}
         </h2>
-        <p className="mt-4 text-base leading-relaxed text-muted">{waitlist.body}</p>
+        <p className="prose-lg mt-6">{waitlist.body}</p>
 
         {status === "success" ? (
-          <p className="mt-8 border border-accent/30 bg-accent/5 px-5 py-6 text-sm leading-relaxed text-foreground">
+          <p role="status" className="display mt-10 max-w-[28rem] text-2xl leading-tight">
             {waitlist.success}
           </p>
         ) : (
-          <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <form onSubmit={onSubmit} className="mt-10 flex w-full max-w-[36rem] flex-col gap-3 sm:flex-row">
             <label className="sr-only" htmlFor="waitlist-email">
               Email
             </label>
@@ -64,7 +65,7 @@ export function WaitlistForm() {
             />
             <button
               type="submit"
-              className="btn btn-primary shrink-0"
+              className="btn btn-solid shrink-0"
               disabled={status === "submitting"}
             >
               {status === "submitting" ? "Joining…" : waitlist.cta}
@@ -73,11 +74,11 @@ export function WaitlistForm() {
         )}
 
         {status === "error" ? (
-          <p className="mt-3 text-sm text-red-300" role="alert">
+          <p className="mt-4 font-semibold text-[#ff9bab]" role="alert">
             {error}
           </p>
         ) : null}
-      </FadeIn>
+      </div>
     </section>
   );
 }

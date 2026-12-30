@@ -4,7 +4,7 @@ Single-page landing site for an early-stage perceptive wearable safety locket.
 
 ## Stack
 
-Next.js 14 (App Router), TypeScript, Tailwind CSS, Framer Motion.
+Next.js 14 (App Router), TypeScript, Tailwind CSS, Three.js via React Three Fiber.
 
 ## Develop
 
