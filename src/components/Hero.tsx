@@ -1,34 +1,24 @@
-import { LinkedInCard } from "@/components/LinkedIn";
-import { PulseLine } from "@/components/PulseLine";
+import { Stage } from "@/components/Stage";
 import { hero } from "@/lib/content";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 md:pb-32 md:pt-28"
-    >
-      <PulseLine variant="hero" />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.5fr_1fr]">
+    <section id="top" data-pose="hero" className="shell pb-16 lg:pb-24">
+      <div className="grid items-center lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.12fr_1fr] lg:gap-4">
+        <Stage className="h-[34svh] min-h-[250px] lg:order-2 lg:-mr-10 lg:h-[min(82svh,760px)]" />
         <div>
-          <p className="hero-enter section-label">{hero.badge}</p>
-          <h1 className="hero-enter max-w-3xl text-balance text-[1.85rem] font-medium leading-[1.15] tracking-tight text-foreground sm:text-4xl md:text-5xl xl:text-6xl">
-            {hero.headline}
-          </h1>
-          <p className="hero-enter-delay mt-4 max-w-2xl text-[15px] leading-relaxed text-muted sm:mt-6 sm:text-base md:text-lg">
-            {hero.subhead}
-          </p>
-          <div className="hero-enter-delay mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
-            <a href="#waitlist" className="btn btn-primary">
+          <h1 className="rise display-xl">{hero.headline}</h1>
+          <p className="rise prose-lg mt-6 [animation-delay:90ms] md:mt-7">{hero.subhead}</p>
+          <div className="rise mt-8 flex flex-col gap-3 [animation-delay:180ms] sm:flex-row md:mt-9">
+            <a href="#waitlist" className="btn btn-solid">
               {hero.primaryCta}
             </a>
-            <a href="#investors" className="btn btn-secondary">
+            <a href="#investors" className="btn btn-glass">
               {hero.secondaryCta}
             </a>
           </div>
+          <p className="rise mt-7 text-[0.95rem] text-soft [animation-delay:240ms]">{hero.badge}</p>
         </div>
-        <LinkedInCard />
       </div>
     </section>
   );

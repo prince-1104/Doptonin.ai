@@ -1,32 +1,20 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/components/**/*.{ts,tsx}", "./src/app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        obsidian: "#0B0E1A",
-        accent: "#2EE6D6",
-        muted: "#94A3B8",
-        surface: "#111628",
-        foreground: "#F4F6FA",
+        night: "#03050B",
+        ink: "#F0F4FF",
+        soft: "#AEB9D2",
+        teal: "#19E3C8",
+        azure: "#4FA3FF",
+        violet: "#B57BFF",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "Arial", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "monospace"],
-      },
-      borderRadius: {
-        btn: "7px",
-      },
-      boxShadow: {
-        glow: "0 0 24px rgba(46, 230, 214, 0.22)",
-      },
-      letterSpacing: {
-        label: "0.18em",
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
       },
     },
   },

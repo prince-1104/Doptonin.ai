@@ -1,74 +1,54 @@
-import { FadeIn } from "@/components/FadeIn";
+import { Glass } from "@/components/Glass";
+import { ProtectFigure, SenseFigure, UnderstandFigure } from "@/components/SignalFigures";
+import { Stage } from "@/components/Stage";
 import { insight } from "@/lib/content";
 
-function SenseIcon() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" className="h-7 w-7 text-accent" aria-hidden="true">
-      <circle cx="16" cy="16" r="4" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="16" cy="16" r="8.5" stroke="currentColor" strokeWidth="1" className="opacity-60" />
-      <circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="1" className="opacity-30" />
-    </svg>
-  );
-}
-
-function UnderstandIcon() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" className="h-7 w-7 text-accent" aria-hidden="true">
-      <circle cx="7" cy="16" r="2" fill="currentColor" />
-      <circle cx="16" cy="8" r="2" fill="currentColor" />
-      <circle cx="25" cy="16" r="2" fill="currentColor" />
-      <circle cx="16" cy="24" r="2" fill="currentColor" />
-      <path
-        d="M8.6 15 L14.4 9.4 M17.6 9.4 L23.4 15 M23.4 17 L17.6 22.6 M14.4 22.6 L8.6 17"
-        stroke="currentColor"
-        strokeWidth="1.1"
-      />
-    </svg>
-  );
-}
-
-function ProtectIcon() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" className="h-7 w-7 text-accent" aria-hidden="true">
-      <path
-        d="M16 5 L26 9 V16 C26 22 21.5 26.2 16 28 C10.5 26.2 6 22 6 16 V9 Z"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      />
-      <path d="M12 16 L15 19 L21 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-const icons = [SenseIcon, UnderstandIcon, ProtectIcon];
+const steps = [
+  { pose: "sense", color: "text-teal", Figure: SenseFigure },
+  { pose: "understand", color: "text-azure", Figure: UnderstandFigure },
+  { pose: "protect", color: "text-violet", Figure: ProtectFigure },
+] as const;
 
 export function InsightSection() {
   return (
-    <section id="insight" className="section-shell">
-      <div className="mx-auto max-w-5xl">
-        <FadeIn className="max-w-3xl">
-          <p className="section-label">{insight.label}</p>
-          <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl md:text-2xl">
-            {insight.body}
-          </p>
-        </FadeIn>
-
-        <div className="mt-10 grid gap-4 sm:mt-14 md:grid-cols-3 md:gap-5">
-          {insight.steps.map((step, index) => {
-            const Icon = icons[index];
-            return (
-              <FadeIn key={step.title} delay={index * 0.08} className="premium-card p-6">
-                <Icon />
-                <h3 className="mt-5 text-lg font-medium tracking-tight">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-              </FadeIn>
-            );
-          })}
+    <section id="insight" aria-label={insight.label} className="shell">
+      <div className="grid md:grid-cols-[1fr_1.05fr] md:gap-14">
+        {/* On wide screens the device stays put and lights the layer each step is about. */}
+        <div className="md:order-2">
+          <Stage className="h-[300px] md:sticky md:top-[12svh] md:-mr-8 md:h-[78svh]" />
         </div>
 
-        <FadeIn className="mt-10 max-w-3xl border-l border-accent/40 pl-4 sm:mt-14 sm:pl-5">
-          <p className="text-sm leading-relaxed text-muted">{insight.honesty}</p>
-        </FadeIn>
+        <div>
+          <div data-pose="sense" className="flex flex-col justify-center pt-8 md:min-h-[80svh]">
+            <h2 className="display-lg">{insight.headline}</h2>
+            <p className="prose-lg mt-6">{insight.body}</p>
+          </div>
+          {insight.steps.map((step, index) => {
+            const { pose, color, Figure } = steps[index];
+            return (
+              <div
+                key={step.title}
+                data-pose={pose}
+                className="flex flex-col justify-center pt-20 md:min-h-[92svh] md:pt-0"
+              >
+                {index > 0 ? <Stage className="mb-2 h-[270px] md:hidden" /> : null}
+                <h3 className={`display text-[clamp(2.8rem,5.6vw,5.2rem)] leading-none ${color}`}>
+                  {step.title}
+                </h3>
+                <p className="prose-lg mb-8 mt-4 max-w-[28rem]">{step.text}</p>
+                <Glass className="p-6 md:p-7">
+                  <Figure />
+                </Glass>
+              </div>
+            );
+          })}
+          <p className="mt-12 text-sm text-soft md:mt-0">{insight.figureNote}</p>
+        </div>
+      </div>
+
+      <div data-pose="steady" className="grid gap-4 py-24 md:grid-cols-[1fr_1.6fr] md:gap-16 md:py-36">
+        <h3 className="display text-3xl md:text-4xl">{insight.honestyHeadline}</h3>
+        <p className="prose-lg max-w-[42rem]">{insight.honesty}</p>
       </div>
     </section>
   );
